@@ -386,19 +386,17 @@ header {
 	display: block;
 }
 
-/* Media/Photo Areas */
+/* Instagram reels */
 .media-container {
 	display: flex;
 	justify-content: center;
 	margin-top: 30px;
 }
 
-.photo-placeholder {
+.media-container .instagram-media {
 	width: 100%;
-	max-width: 350px;
-	height: auto;
-	border-radius: 10px;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	max-width: 540px;
+	min-width: 0 !important; /* Override Instagram's inline minimum on narrow screens. */
 }
 
 /* FAQ */
