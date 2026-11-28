@@ -564,6 +564,8 @@ footer {
 		right: 0;
 		top: calc(100% + 8px);
 		width: 260px;
+		max-height: calc(100dvh - var(--header-offset) - 40px);
+		overflow-y: auto;
 		background: rgba(255, 255, 255, 0.96);
 		border-radius: 16px;
 		padding: 16px;
@@ -629,6 +631,15 @@ footer {
 }
 
 @media (max-width: 700px) {
+	h2 {
+		font-size: clamp(1.5rem, 6vw, 2.5rem);
+		overflow-wrap: anywhere;
+	}
+
+	.white-card {
+		padding: clamp(20px, 5vw, 40px);
+	}
+
 	:root {
 		--header-offset: 140px;
 	}
