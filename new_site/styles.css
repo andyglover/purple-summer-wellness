@@ -359,6 +359,10 @@ header {
 	font-weight: bold;
 }
 
+.booking-note {
+	margin-top: 1.5rem;
+}
+
 .booking-flower {
 	color: var(--primary-purple);
 	font-size: 2rem;
