@@ -350,28 +350,55 @@ header {
 }
 
 /* --- Sections Specifics --- */
-.services-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-	gap: 30px;
+.booking-card {
 	text-align: center;
 }
 
-.service-item h3 {
-	color: var(--accent-magenta);
-	text-decoration: underline;
-	font-size: 1.8rem;
-}
-
-.price-list {
-	font-size: 1.2rem;
+.booking-card p {
+	margin-bottom: 0;
 	font-weight: bold;
-	color: var(--dark-purple);
-	margin: 20px 0;
 }
 
-.price-list div {
-	margin-bottom: 8px;
+.booking-flower {
+	color: var(--primary-purple);
+	font-size: 2rem;
+}
+
+.booking-locations {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+	gap: 20px;
+	max-width: 740px;
+	margin: 0 auto;
+}
+
+.booking-button {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 20px 24px;
+	border-radius: 999px;
+	background-color: #e8e8fb;
+	box-shadow: 0 10px 24px rgba(47, 42, 61, 0.18);
+	color: var(--dark-purple);
+	text-decoration: none;
+}
+
+.booking-button span {
+	font-family: var(--font-heading);
+	font-size: 1.4rem;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+
+.booking-button small {
+	font-size: 1rem;
+}
+
+.booking-button:hover,
+.booking-button:focus-visible {
+	background-color: #d6d6f4;
 }
 
 /* About Section */
