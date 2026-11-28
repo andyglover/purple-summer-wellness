@@ -382,8 +382,10 @@ header > .container {
 }
 
 .booking-flower {
-	color: var(--primary-purple);
-	font-size: 2rem;
+	display: block;
+	width: 3rem;
+	height: auto;
+	margin: 0.75rem auto;
 }
 
 .booking-locations {
