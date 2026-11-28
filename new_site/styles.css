@@ -472,7 +472,7 @@ footer {
 }
 
 /* Keep the seals level with the navigation icons when the license sits above them. */
-@media (min-width: 1151px) {
+@media (width > 980px) {
 	.credentials {
 		max-width: none;
 	}
@@ -481,13 +481,6 @@ footer {
 	}
 	.nav-row {
 		padding-top: calc(0.9rem * 1.2 + 4px);
-	}
-}
-
-@media (min-width: 981px) and (max-width: 1150px) {
-	.credentials {
-		flex-direction: column-reverse;
-		max-width: 7rem;
 	}
 }
 
