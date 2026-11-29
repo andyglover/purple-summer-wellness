@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Book Now | Purple Summer Wellness</title>
+		<script>
+			const destination = new URL("/", location.href);
+			destination.search = location.search;
+			destination.searchParams.set("section", "book-now");
+			location.replace(destination);
+		</script>
+	</head>
+	<body><a href="/#book-now">Book Now</a></body>
+</html>

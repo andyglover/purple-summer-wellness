@@ -34,8 +34,8 @@ body {
 	padding-bottom: 50px;
 }
 
-html {
-	scroll-behavior: smooth;
+.nav-section {
+	scroll-margin-top: var(--header-offset);
 }
 
 /* --- Typography --- */

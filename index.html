@@ -5,8 +5,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="format-detection" content="telephone=no" />
 		<title>Purple Summer Wellness</title>
-		<link rel="icon" href="favicon.ico?v=p" sizes="16x16 32x32 48x48" />
-		<link rel="stylesheet" href="new_site/styles.css" />
+		<link rel="icon" href="/favicon.ico?v=p" sizes="16x16 32x32 48x48" />
+		<link rel="stylesheet" href="/new_site/styles.css" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -23,11 +23,11 @@
 			<div class="container">
 				<div class="header-content">
 					<div class="brand">
-						<img class="brand-flower" src="new_site/images/psw-flower.png" alt="" width="567" height="415" />
+						<img class="brand-flower" src="/new_site/images/psw-flower.png" alt="" width="567" height="415" />
 						<h1 class="brand-name">Purple Summer Wellness&nbsp;<small>LLC</small></h1>
 					</div>
 					<div class="brand brand-compact" aria-hidden="true">
-						<img class="brand-flower" src="new_site/images/psw-flower.png" alt="" width="567" height="415" />
+						<img class="brand-flower" src="/new_site/images/psw-flower.png" alt="" width="567" height="415" />
 						<span class="brand-name">Purple Summer Wellness&nbsp;<small>LLC</small></span>
 					</div>
 				</div>
@@ -47,21 +47,21 @@
 					<div class="cert-icons-group">
 						<a href="https://www.arcb.net/">
 							<img
-								src="new_site/images/ARCB-transparent-200.png"
+								src="/new_site/images/ARCB-transparent-200.png"
 								alt="American Reflexology Certification Board"
 								class="cert-icon"
 							/>
 						</a>
 						<a href="https://www.reflexology-usa.org/">
 							<img
-								src="new_site/images/RAA-transparent-200.png"
+								src="/new_site/images/RAA-transparent-200.png"
 								alt="Reflexology Association of America"
 								class="cert-icon"
 							/>
 						</a>
 						<a href="https://www.washingtonreflexology.org/">
 							<img
-								src="new_site/images/WRA-transparent-200.png"
+								src="/new_site/images/WRA-transparent-200.png"
 								alt="Washington Reflexology Association"
 								class="cert-icon"
 							/>
@@ -73,13 +73,13 @@
 					<div class="nav-panel">
 						<div class="nav-row">
 							<ul class="nav-links">
-								<li><a href="#book-now">Book Now</a></li>
-								<li><a href="#reflexology">Reflexology</a></li>
-								<li><a href="#reiki">Reiki</a></li>
-								<li><a href="#prepare">How to Prepare</a></li>
-								<li><a href="#faq">FAQ</a></li>
+								<li><a href="/book-now/">Book Now</a></li>
+								<li><a href="/reflexology/">Reflexology</a></li>
+								<li><a href="/reiki/">Reiki</a></li>
+								<li><a href="/prepare/">How to Prepare</a></li>
+								<li><a href="/faq/">FAQ</a></li>
 								<li class="nav-item">
-									<a href="#about">About Me</a>
+									<a href="/about/">About Me</a>
 								</li>
 							</ul>
 							<div class="social-icons nav-socials">
@@ -95,9 +95,9 @@
 							</div>
 						</div>
 						<ul class="subnav-row" aria-label="About subsection links">
-							<li><a href="#about">About Me</a></li>
-							<li><a href="#story">My Story</a></li>
-							<li><a href="#philosophy">My Philosophy</a></li>
+							<li><a href="/about/">About Me</a></li>
+							<li><a href="/story/">My Story</a></li>
+							<li><a href="/philosophy/">My Philosophy</a></li>
 						</ul>
 					</div>
 				</nav>
@@ -109,7 +109,7 @@
 				<div class="white-card booking-card">
 					<h2 id="booking-heading">Book Now</h2>
 					<p>By appointment only</p>
-					<img class="booking-flower" src="new_site/images/psw-flower.png" alt="" width="567" height="415" />
+					<img class="booking-flower" src="/new_site/images/psw-flower.png" alt="" width="567" height="415" />
 					<h3>Choose Location:</h3>
 					<div class="booking-locations">
 						<a class="booking-button"
@@ -405,7 +405,7 @@
 				<div class="insured-row">
 					<span>Insured by:</span>
 					<img
-						src="new_site/images/ABMP_200.jpg"
+						src="/new_site/images/ABMP_200.jpg"
 						alt="ABMP Certified"
 						class="cert-icon insured-icon"
 					/>
@@ -421,10 +421,10 @@
 			const sections = document.querySelectorAll(".nav-section[id]");
 			const aboutItem = document.querySelector(".nav-item");
 			const aboutParentLink = aboutItem
-				? aboutItem.querySelector('a[href="#about"]')
+				? aboutItem.querySelector('a[href="/about/"]')
 				: null;
 			const aboutLinks = document.querySelectorAll(
-				'.nav-item a[href="#about"], .subnav-row a',
+				'.nav-item a[href="/about/"], .subnav-row a',
 			);
 			let isAboutActive = false;
 			let aboutCloseTimeout = null;
@@ -434,7 +434,8 @@
 			const navPanel = document.querySelector(".nav-panel");
 			const subnavOriginalParent = subnavRow ? subnavRow.parentElement : null;
 			const subnavOriginalNext = subnavRow ? subnavRow.nextElementSibling : null;
-			let isAutoScrolling = false;
+			let scrollCheck = 0;
+			let initialSection = null;
 			const expandedBrand = header.querySelector(".brand");
 			const compactBrand = header.querySelector(".brand-compact");
 			let collapseDistance = 0;
@@ -455,37 +456,41 @@
 				}
 				const rect = header.getBoundingClientRect();
 				const height = Math.ceil(atDestination ? rect.height - collapseDistance : rect.bottom);
-				return Math.max(80, height - 20);
+				return height + 8;
 			};
 			const scrollToSection = (targetId, behavior = "smooth") => {
 				const target = document.getElementById(targetId);
-				if (!target) {
+				if (!target?.matches(".nav-section")) {
 					return;
 				}
+				cancelAnimationFrame(scrollCheck);
+				scrollCheck = 0;
+				setActiveLink(targetId);
+				setHeaderOffset();
 				const offset = getHeaderOffset(true);
 				const top = target.getBoundingClientRect().top + window.scrollY - offset;
-				if (behavior === "smooth") {
-					isAutoScrolling = true;
-				}
+				if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) behavior = "instant";
 				window.scrollTo({ top, behavior });
 				if (behavior === "smooth") {
-					const targetTop = Math.max(0, Math.round(top));
+					const targetTop = Math.max(0, Math.min(Math.round(top),
+						document.documentElement.scrollHeight - window.innerHeight));
 					const stopAt = Date.now() + 1200;
 					const checkScroll = () => {
 						if (Math.abs(window.scrollY - targetTop) <= 2 || Date.now() > stopAt) {
-							isAutoScrolling = false;
+							scrollCheck = 0;
+							updateActiveFromScroll();
 							return;
 						}
-						window.requestAnimationFrame(checkScroll);
+						scrollCheck = window.requestAnimationFrame(checkScroll);
 					};
-					window.requestAnimationFrame(checkScroll);
+					scrollCheck = window.requestAnimationFrame(checkScroll);
 				}
 			};
 			const setHeaderOffset = () => {
 				if (!header) {
 					return;
 				}
-				const offset = getHeaderOffset();
+				const offset = getHeaderOffset(true);
 				document.documentElement.style.setProperty(
 					"--header-offset",
 					`${offset}px`,
@@ -502,7 +507,7 @@
 
 			const setActiveLink = (id) => {
 				navLinks.forEach((link) => {
-					const isActive = link.getAttribute("href") === `#${id}`;
+					const isActive = link.getAttribute("href") === `/${id}/`;
 					link.classList.toggle("active", isActive);
 				});
 				if (aboutItem && aboutLinks.length) {
@@ -523,31 +528,32 @@
 				if (!sections.length) {
 					return;
 				}
-				if (isAutoScrolling) {
+				if (scrollCheck || initialSection) {
 					return;
 				}
-				if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-					setActiveLink(sections[sections.length - 1].id);
-					return;
-				}
-				const scrollPosition = window.scrollY + getHeaderOffset() + 8;
+				const readingLine = getHeaderOffset() + 1;
 				let currentSection = sections[0];
 
 				sections.forEach((section) => {
-					if (section.offsetTop <= scrollPosition) {
+					if (section.getBoundingClientRect().top <= readingLine) {
 						currentSection = section;
 					}
 				});
 
-				if (currentSection) {
-					setActiveLink(currentSection.id);
+				if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
+					currentSection = sections[sections.length - 1];
+				}
+				setActiveLink(currentSection.id);
+				const path = window.scrollY <= 0 ? "/" : `/${currentSection.id}/`;
+				if (location.pathname !== path || location.hash) {
+					history.replaceState(history.state, "", path + location.search);
 				}
 			};
 
 			navLinks.forEach((link) => {
 				link.addEventListener("click", (event) => {
 					const href = link.getAttribute("href");
-					if (!href || !href.startsWith("#")) {
+					if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
 						return;
 					}
 					if (
@@ -571,9 +577,9 @@
 						navToggle.setAttribute("aria-expanded", "false");
 						navToggle.classList.remove("is-open");
 					}
-					const targetId = href.slice(1);
+					const targetId = href.slice(1, -1);
 					if (targetId) {
-						setActiveLink(targetId);
+						if (location.pathname !== href) history.pushState(null, "", href + location.search);
 						scrollToSection(targetId);
 					}
 				});
@@ -617,14 +623,6 @@
 				});
 			}
 
-			if (aboutParentLink) {
-				aboutParentLink.addEventListener("dblclick", (event) => {
-					event.preventDefault();
-					setActiveLink("about");
-					scrollToSection("about");
-				});
-			}
-
 			const placeSubnavRow = () => {
 				if (!subnavRow || !aboutItem || !navPanel || !navRow) {
 					return;
@@ -646,11 +644,56 @@
 			};
 
 			measureBrand();
+			new ResizeObserver(setHeaderOffset).observe(header);
 			new ResizeObserver(measureBrand).observe(expandedBrand);
 			new ResizeObserver(measureBrand).observe(compactBrand);
 			setHeaderOffset();
 			placeSubnavRow();
-			updateActiveFromScroll();
+			history.scrollRestoration = "manual";
+			const followSectionUrl = () => {
+				const id = location.hash.slice(1) || location.pathname.split("/")[1];
+				if (document.getElementById(id)?.matches(".nav-section")) {
+					if (location.hash) history.replaceState(history.state, "", `/${id}/` + location.search);
+					scrollToSection(id, "instant");
+				} else {
+					updateActiveFromScroll();
+				}
+			};
+			// Fonts and images above a deep link can move it during the first layout.
+			const entryUrl = new URL(location.href);
+			initialSection = document.getElementById(location.hash.slice(1) || entryUrl.searchParams.get("section"));
+			if (!initialSection?.matches(".nav-section")) initialSection = null;
+			if (initialSection && entryUrl.searchParams.has("section")) {
+				entryUrl.pathname = `/${initialSection.id}/`;
+				entryUrl.searchParams.delete("section");
+				entryUrl.hash = "";
+				history.replaceState(history.state, "", entryUrl);
+			}
+			followSectionUrl();
+			if (initialSection) {
+				const cancelAlignment = () => { initialSection = null; };
+				const inputs = ["wheel", "touchstart", "pointerdown", "keydown", "popstate"];
+				inputs.forEach(type => window.addEventListener(type, cancelAlignment, { passive: true }));
+				window.addEventListener("load", async () => {
+					await document.fonts.ready;
+					// Native fragment positioning can run after the load event.
+					await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+					if (initialSection) {
+						measureBrand();
+						scrollToSection(initialSection.id, "instant");
+						initialSection = null;
+					}
+					inputs.forEach(type => window.removeEventListener(type, cancelAlignment));
+				}, { once: true });
+			}
+			window.addEventListener("popstate", () => {
+				if (location.pathname === "/" && !location.hash) {
+					cancelAnimationFrame(scrollCheck);
+					scrollCheck = 0;
+					window.scrollTo({ top: 0, behavior: "instant" });
+				}
+				followSectionUrl();
+			});
 			window.addEventListener("resize", () => {
 				measureBrand();
 				setHeaderOffset();
@@ -670,12 +713,6 @@
 					scrollTicking = true;
 				}
 			});
-			if (window.location.hash) {
-				const targetId = window.location.hash.slice(1);
-				if (targetId) {
-					window.setTimeout(() => scrollToSection(targetId, "auto"), 0);
-				}
-			}
 		</script>
 	</body>
 </html>
