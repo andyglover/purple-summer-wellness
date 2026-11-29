@@ -212,6 +212,10 @@ header > .container {
 	gap: 8px;
 }
 
+.cert-icons-group img {
+	display: block;
+}
+
 .cert-icon {
 	width: 32px;
 	height: 32px;
