@@ -496,17 +496,28 @@ footer {
 	}
 
 	.nav-toggle {
-		display: block;
-		grid-area: credentials;
-		justify-self: end;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		grid-area: toggle;
 		align-self: center;
 		width: 44px;
 		min-height: 44px;
 	}
 
+	.nav-toggle span {
+		margin: 0;
+	}
+
 	header > .container {
-		grid-template-areas: "brand" "credentials" "navigation";
-		row-gap: 0;
+		grid-template-columns: minmax(0, 1fr) 44px;
+		grid-template-areas:
+			"brand       toggle"
+			"credentials toggle"
+			"navigation  navigation";
+		gap: 0 8px;
 		padding-inline: clamp(8px, 2vw, 20px);
 	}
 
@@ -518,7 +529,7 @@ footer {
 	.credentials {
 		grid-area: credentials;
 		justify-self: center;
-		max-width: calc(100% - 88px);
+		max-width: 100%;
 		margin-top: 6px;
 	}
 
