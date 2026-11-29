@@ -133,6 +133,10 @@ header > .container {
 	font-size: 0.45em;
 }
 
+.brand-compact {
+	display: none;
+}
+
 .license-info {
 	font-family: var(--font-heading);
 	font-size: 0.9rem;
@@ -478,6 +482,38 @@ footer {
 
 /* Keep the seals level with the navigation icons when the license sits above them. */
 @media (width > 980px) {
+	header {
+		top: calc(0px - var(--brand-travel, 0px));
+	}
+
+	.header-content > .brand:first-child {
+		opacity: clamp(0, calc(1 - 1.5 * var(--brand-progress, 0)), 1);
+	}
+
+	.brand-compact {
+		position: absolute;
+		bottom: 10px;
+		display: flex;
+		flex-direction: row;
+		gap: 1rem;
+		opacity: clamp(0, calc(1.5 * var(--brand-progress, 0) - 0.35), 1);
+		pointer-events: none;
+		user-select: none;
+	}
+
+	.brand-compact .brand-flower {
+		width: 6rem;
+	}
+
+	.brand-compact .brand-name {
+		font-size: 2rem;
+		text-transform: uppercase;
+	}
+
+	.brand-compact small {
+		display: inline;
+		margin: 0;
+	}
 	.credentials {
 		max-width: none;
 	}
@@ -486,6 +522,16 @@ footer {
 	}
 	.nav-row {
 		padding-top: calc(0.9rem * 1.2 + 4px);
+	}
+}
+
+@media (width > 980px) and (prefers-reduced-motion: reduce) {
+	.header-content > .brand:first-child {
+		opacity: calc(1 - round(var(--brand-progress, 0), 1));
+	}
+
+	.brand-compact {
+		opacity: round(var(--brand-progress, 0), 1);
 	}
 }
 
