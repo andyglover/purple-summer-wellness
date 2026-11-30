@@ -534,6 +534,8 @@ footer {
 	}
 	.credentials .cert-icons-group {
 		align-self: flex-start;
+		/* The full-width nav panel shares this grid row at z-index 5. */
+		z-index: 6;
 	}
 	.nav-row {
 		padding-top: calc(0.9rem * 1.2 + 4px);
