@@ -192,7 +192,6 @@ header > .container {
 
 /* Certification Logos */
 .credentials {
-	grid-area: navigation;
 	justify-self: start;
 	align-self: start;
 	display: flex;
@@ -531,14 +530,13 @@ footer {
 	}
 	.credentials {
 		max-width: none;
+		align-items: flex-start;
 	}
-	.credentials .cert-icons-group {
-		align-self: flex-start;
-		/* The full-width nav panel shares this grid row at z-index 5. */
-		z-index: 6;
-	}
-	.nav-row {
-		padding-top: calc(0.9rem * 1.2 + 4px);
+	.nav-links,
+	.nav-socials {
+		align-self: end;
+		align-items: center;
+		min-height: 32px;
 	}
 }
 

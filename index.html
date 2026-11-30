@@ -42,36 +42,35 @@
 					<span></span>
 				</button>
 
-				<div class="credentials">
-					<div class="license-info">Leilani Saper RF#70034854</div>
-					<div class="cert-icons-group">
-						<a href="https://www.arcb.net/">
-							<img
-								src="/new_site/images/ARCB-transparent-200.png"
-								alt="American Reflexology Certification Board"
-								class="cert-icon"
-							/>
-						</a>
-						<a href="https://www.reflexology-usa.org/">
-							<img
-								src="/new_site/images/RAA-transparent-200.png"
-								alt="Reflexology Association of America"
-								class="cert-icon"
-							/>
-						</a>
-						<a href="https://www.washingtonreflexology.org/">
-							<img
-								src="/new_site/images/WRA-transparent-200.png"
-								alt="Washington Reflexology Association"
-								class="cert-icon"
-							/>
-						</a>
-					</div>
-				</div>
-
 				<nav class="nav-bar">
 					<div class="nav-panel">
 						<div class="nav-row">
+							<div class="credentials">
+								<div class="license-info">Leilani Saper RF#70034854</div>
+								<div class="cert-icons-group">
+									<a href="https://www.arcb.net/">
+										<img
+											src="/new_site/images/ARCB-transparent-200.png"
+											alt="American Reflexology Certification Board"
+											class="cert-icon"
+										/>
+									</a>
+									<a href="https://www.reflexology-usa.org/">
+										<img
+											src="/new_site/images/RAA-transparent-200.png"
+											alt="Reflexology Association of America"
+											class="cert-icon"
+										/>
+									</a>
+									<a href="https://www.washingtonreflexology.org/">
+										<img
+											src="/new_site/images/WRA-transparent-200.png"
+											alt="Washington Reflexology Association"
+											class="cert-icon"
+										/>
+									</a>
+								</div>
+							</div>
 							<ul class="nav-links">
 								<li><a href="/book-now/">Book Now</a></li>
 								<li><a href="/reflexology/">Reflexology</a></li>
@@ -431,6 +430,7 @@
 			const subnavRow = document.querySelector(".subnav-row");
 			const mobileQuery = window.matchMedia("(max-width: 980px)");
 			const navRow = document.querySelector(".nav-row");
+			const credentials = navRow.querySelector(".credentials");
 			const navPanel = document.querySelector(".nav-panel");
 			const subnavOriginalParent = subnavRow ? subnavRow.parentElement : null;
 			const subnavOriginalNext = subnavRow ? subnavRow.nextElementSibling : null;
@@ -623,16 +623,18 @@
 				});
 			}
 
-			const placeSubnavRow = () => {
+			const placeHeaderItems = () => {
 				if (!subnavRow || !aboutItem || !navPanel || !navRow) {
 					return;
 				}
 				navBar.classList.toggle("nav-mobile", mobileQuery.matches);
 				if (mobileQuery.matches) {
+					if (credentials.parentElement === navRow) navBar.before(credentials);
 					if (!aboutItem.contains(subnavRow)) {
 						aboutItem.appendChild(subnavRow);
 					}
 				} else if (subnavOriginalParent) {
+					if (credentials.parentElement !== navRow) navRow.prepend(credentials);
 					if (subnavRow.parentElement !== subnavOriginalParent) {
 						if (subnavOriginalNext && subnavOriginalNext.parentElement) {
 							subnavOriginalParent.insertBefore(subnavRow, subnavOriginalNext);
@@ -648,7 +650,7 @@
 			new ResizeObserver(measureBrand).observe(expandedBrand);
 			new ResizeObserver(measureBrand).observe(compactBrand);
 			setHeaderOffset();
-			placeSubnavRow();
+			placeHeaderItems();
 			history.scrollRestoration = "manual";
 			const followSectionUrl = () => {
 				const id = location.hash.slice(1) || location.pathname.split("/")[1];
@@ -697,7 +699,7 @@
 			window.addEventListener("resize", () => {
 				measureBrand();
 				setHeaderOffset();
-				placeSubnavRow();
+				placeHeaderItems();
 				if (navBar && !mobileQuery.matches) {
 					navBar.classList.remove("about-expanded");
 				}
