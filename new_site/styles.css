@@ -446,6 +446,12 @@ header > .container {
 	background-color: #d6d6f4;
 }
 
+.intake-form-button {
+	width: fit-content;
+	margin-bottom: 1.2rem;
+	text-align: center;
+}
+
 /* About Section */
 .about-section {
 	margin-bottom: 60px;
